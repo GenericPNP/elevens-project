@@ -1,3 +1,4 @@
+package elevens;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -6,6 +7,7 @@ import java.util.ArrayList;
  * It provides several operations including
  *      initialize, shuffle, deal, and check if empty.
  */
+
 public class Deck {
 
 	/**
@@ -29,8 +31,14 @@ public class Deck {
 	 * @param suits is an array containing all of the card suits.
 	 * @param values is an array containing all of the card point values.
 	 */
-	public Deck(String[] ranks, String[] suits, int[] values) {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 2 *** */
+	public Deck(String[] ranks, String[] suits, int[] values) {	//Not sure if functions properly
+		cards = new ArrayList<Card>();
+		
+		for(int i=0; i < suits.length; i++) {
+			for(int n=0; n < ranks.length; n++) {
+				cards.add(new Card(ranks[n], suits[i], values[n]));
+			}
+		}
 	}
 
 
@@ -39,7 +47,10 @@ public class Deck {
 	 * @return true if this deck is empty, false otherwise.
 	 */
 	public boolean isEmpty() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 2 *** */
+		if(size() == 0) {
+			return true;
+		}
+			return false;
 	}
 
 	/**
@@ -47,7 +58,7 @@ public class Deck {
 	 * @return the number of undealt cards in this deck.
 	 */
 	public int size() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 2 *** */
+		return(cards.size());
 	}
 
 	/**
@@ -55,7 +66,15 @@ public class Deck {
 	 * and reset the size to represent the entire deck.
 	 */
 	public void shuffle() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 4 *** */
+		for(int i=cards.size()-1; i > 0; i++) {
+			int size = i+1;
+			int startingPoint=0;
+			int r = (int)(Math.random()*size)+startingPoint;
+			Card temp = cards.get(i);
+			cards.set(i, cards.get(r));
+			cards.set(r, temp);
+		}
+		size = cards.size();
 	}
 
 	/**
@@ -64,7 +83,13 @@ public class Deck {
 	 *         previously dealt.
 	 */
 	public Card deal() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 2 *** */
+		if(isEmpty()) {
+			return null;
+		}
+		
+		Card temp = cards.get(cards.size()-1);
+		cards.remove(cards.size()-1);
+		return temp;
 	}
 
 	/**
@@ -73,6 +98,7 @@ public class Deck {
 	 */
 	@Override
 	public String toString() {
+		System.out.println("----------------------");
 		String rtn = "size = " + size + "\nUndealt cards: \n";
 
 		for (int k = size - 1; k >= 0; k--) {

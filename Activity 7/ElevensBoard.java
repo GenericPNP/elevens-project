@@ -1,3 +1,4 @@
+package elevens;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -108,6 +109,15 @@ public class ElevensBoard {
 		return deck.size();
 	}
 
+	public static void printCards(ElevensBoard board) {
+		List<Integer> indexes = board.cardIndexes();
+		
+		for(int i = 0; i < indexes.size(); i++) {
+			System.out.println(board.cardAt(indexes.get(i)));
+		}
+		
+	}
+	
 	/**
 	 * Accesses a card on the board.
 	 * @return the card at position k on the board.

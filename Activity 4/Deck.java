@@ -1,3 +1,4 @@
+package elevens;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -62,7 +63,15 @@ public class Deck {
 	 * and reset the size to represent the entire deck.
 	 */
 	public void shuffle() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 4 *** */
+		for(int i=cards.size()-1; i > 0; i--) {
+			int size = i+1;
+			int startingPoint=0;
+			int r = (int)(Math.random()*size)+startingPoint;
+			Card temp = cards.get(i);
+			cards.set(i, cards.get(r));
+			cards.set(r, temp);
+		}
+		size = cards.size();
 	}
 
 	/**

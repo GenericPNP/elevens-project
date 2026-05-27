@@ -1,9 +1,11 @@
+package elevens;
 import java.util.List;
 import java.util.ArrayList;
 
 /**
  * The ElevensBoard class represents the board in a game of Elevens.
  */
+@SuppressWarnings("unused")
 public class ElevensBoard extends Board {
 
 	/**
@@ -32,6 +34,7 @@ public class ElevensBoard extends Board {
 	/**
 	 * Flag used to control debugging print statements.
 	 */
+	@SuppressWarnings("unused")
 	private static final boolean I_AM_DEBUGGING = false;
 
 
@@ -53,7 +56,19 @@ public class ElevensBoard extends Board {
 	 */
 	@Override
 	public boolean isLegal(List<Integer> selectedCards) {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 9 *** */
+		boolean result = false;
+		
+		if(selectedCards.size() == 2) {
+			boolean returnedResult = containsPairSum11(selectedCards);
+			result = returnedResult;
+		}
+		
+		else if(selectedCards.size() == 3) {
+			boolean returnedResult = containsJQK(selectedCards);
+			result = returnedResult;
+		}
+		
+		return result;
 	}
 
 	/**
@@ -66,7 +81,18 @@ public class ElevensBoard extends Board {
 	 */
 	@Override
 	public boolean anotherPlayIsPossible() {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 9 *** */
+		boolean result;
+		boolean isSumEleven = containsPairSum11(cardIndexes());
+		boolean isJQK = containsJQK(cardIndexes());
+		
+		if(isSumEleven == true || isJQK == true) {
+			return true;
+		}
+		else {
+			result = false;
+		}
+		
+		return result;
 	}
 
 	/**
@@ -78,7 +104,17 @@ public class ElevensBoard extends Board {
 	 *              contain an 11-pair; false otherwise.
 	 */
 	private boolean containsPairSum11(List<Integer> selectedCards) {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 9 *** */
+		boolean result = false;
+		for(int i=0; i < selectedCards.size(); i++) {
+			int cardIndex = selectedCards.get(i).intValue();
+			for(int x=i; x < selectedCards.size(); x++) {
+				int cardIndex2 = selectedCards.get(x).intValue();
+				if(cardAt(cardIndex).pointValue() + cardAt(cardIndex2).pointValue() == 11) {
+					result = true;
+				}
+			}
+		}
+		return result;
 	}
 
 	/**
@@ -90,6 +126,39 @@ public class ElevensBoard extends Board {
 	 *              include a jack, a queen, and a king; false otherwise.
 	 */
 	private boolean containsJQK(List<Integer> selectedCards) {
-		/* *** TO BE IMPLEMENTED IN ACTIVITY 9 *** */
+		boolean result = false;
+		boolean jack = false, queen = false, king = false;
+		
+		for(int i=0; i<selectedCards.size(); i++) {
+			if(cardAt(selectedCards.get(i)).rank().equals("jack")) {
+				jack = true;
+			}
+			else {
+				jack = false;
+			}
+		}
+		
+		for(int i=0; i<selectedCards.size(); i++) {
+			if(cardAt(selectedCards.get(i)).rank().equals("queen")) {
+				queen = true;
+			}
+		}
+		
+		for(int i=0; i<selectedCards.size(); i++) {
+			if(cardAt(selectedCards.get(i)).rank().equals("king")) {
+				king = true;
+			}
+		}
+		
+		if(jack == true && queen == true) {
+			if(king == true) {
+				result = true;
+			}
+			else {
+				result = false;
+			}
+		}
+		
+		return result;
 	}
 }

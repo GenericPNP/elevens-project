@@ -1,3 +1,4 @@
+package elevens;
 /**
  * This is a class that tests the Deck class.
  */
@@ -51,6 +52,19 @@ public class DeckTester {
 		System.out.println();
 		System.out.println();
 
-		/* *** TO BE COMPLETED IN ACTIVITY 4 *** */
+		
+		String[] fullRanks = {"Ace", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King"};
+		String[] fullSuits = {"Clubs", "Diamonds", "Hearts", "Spades"};
+		int[] fullValues = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+		Deck fullDeck = new Deck(fullRanks, fullSuits, fullValues);
+		System.out.println("**** Original Deck Methods ****");
+		System.out.println("  toString:\n" + fullDeck.toString());
+		System.out.println("  isEmpty: " + fullDeck.isEmpty());
+		System.out.println("  size: " + fullDeck.size());
+		System.out.println();
+		System.out.println();
+		fullDeck.shuffle();
+		System.out.println("SHUFFLED!");
+		System.out.println("  toString:\n" + fullDeck.toString());
 	}
 }

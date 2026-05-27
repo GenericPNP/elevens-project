@@ -1,3 +1,4 @@
+package elevens;
 /**
  * This is a class that tests the Card class.
  */
@@ -8,13 +9,30 @@ public class CardTester {
 	 *	@param args is not used.
 	 */
 	public static void main(String[] args) {
-		Card card1 = new Card("Heart", "9", 9);
-		Card card2 = new Card("Heart", "9", 9);
-		Card card3 = new Card("Heart", "Jack", 11);
 		
+		//Card needs Rank, Suit, and Point Value
+		Card card1 = new Card("Queen", "Hearts", 10);
+		Card card2 = new Card("7", "Clubs", 7);
+		Card card3 = new Card("7", "Clubs", 7);
+		
+		System.out.println(card1.toString());
+		System.out.println(card2.toString());
 		System.out.println(card3.toString());
 		
-		System.out.println("Card 1 and Card 2 should match: " + card2.matches(card1));
-		System.out.println("Card 2 and Card 3 should not match: " + !card2.matches(card3));
+		System.out.println(card1.matches(card2));
+		System.out.println(card2.matches(card3));
+		
+		
+		System.out.println(card1.suit());
+		System.out.println(card2.suit());
+		System.out.println(card3.suit());
+		
+		System.out.println(card1.rank());
+		System.out.println(card2.rank());
+		System.out.println(card3.rank());
+		
+		System.out.println(card1.pointValue());
+		System.out.println(card2.pointValue());
+		System.out.println(card3.pointValue());
 	}
 }
